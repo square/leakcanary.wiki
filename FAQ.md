@@ -1,6 +1,17 @@
 * [Why should I use LeakCanary?](#why-should-i-use-leakcanary)
-* [Why should I use LeakCanary?](#Why should I use LeakCanary?)
-
+* [How do I use it?](#how-do-i-use-it)
+* [How does it work?](#how-does-it-work)
+* [How do I customize LeakCanary to my needs?](#how-do-i-customize-leakcanary-to-my-needs)
+* [How do I copy the leak trace?](#how-do-i-copy-the-leak-trace)
+* [How do I fix a memory leak?](#how-do-i-fix-a-memory-leak)
+* [Can a leak be caused by the Android SDK?](#can-a-leak-be-caused-by-the-android-sdk)
+* [How can I dig beyond the leak trace?](#how-can-i-dig-beyond-the-leak-trace)
+* [How do I fix build errors?](#how-do-i-fix-build-errors)
+* [Where can I learn more?](#where-can-i-learn-more)
+* [How do I use the SNAPSHOT version?](#how-do-i-use-the-snapshot-version)
+* [How can I be notified of new releases?](#how-can-i-be-notified-of-new-releases)
+* [Why is it called LeakCanary?](#why-is-it-called-leakcanary)
+* [Who made the logo?](#who-made-the-logo)
 
 ## Why should I use LeakCanary?
 
@@ -86,9 +97,9 @@ You can also share the leak trace and the heap dump file from the **action bar m
 
 Once you have the leak trace, figure out which reference in the path should not exist. Then figure out why that reference still exists. Often times it's a registered listener that should have been unregistered, a `close()` method that wasn't called, an anonymous class that holds a reference an outer class. If you cannot figure out an issue in your code, **please do not file an issue**. Instead, create a [Stack Overflow question](http://stackoverflow.com/questions/tagged/leakcanary) (using the *leakcanary* tag).
 
-## Can my leak be caused by the Android SDK implementation?
+## Can a leak be caused by the Android SDK?
 
-There are a number of known memory leaks that have been fixed over time in AOSP as well as in manufacturer implementations. When such a leak occurs, there is little you can do as an app developer to fix it. For that reason, LeakCanary has a built-in list of known Android leaks to ignore: [AndroidExcludedRefs.java](https://github.com/square/leakcanary/blob/master/leakcanary-android/src/main/java/com/squareup/leakcanary/AndroidExcludedRefs.java).
+Yes. There are a number of known memory leaks that have been fixed over time in AOSP as well as in manufacturer implementations. When such a leak occurs, there is little you can do as an app developer to fix it. For that reason, LeakCanary has a built-in list of known Android leaks to ignore: [AndroidExcludedRefs.java](https://github.com/square/leakcanary/blob/master/leakcanary-android/src/main/java/com/squareup/leakcanary/AndroidExcludedRefs.java).
 
 If you find a new one, please [create an issue](https://github.com/square/leakcanary/issues/new) and follow these steps:
 
