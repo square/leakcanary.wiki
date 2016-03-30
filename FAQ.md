@@ -127,6 +127,18 @@ Sometimes the leak trace isn't enough and you need to dig into the heap dump wit
 * if `leakcanary-android` is not in the list of external libraries in Android Studio, but `leakcanary-analyzer` and `leakcanary-watcher` are there: try doing a `Clean Build`. If it's still a problem, try building from the command line.
 * `error: package com.squareup.leakcanary does not exist`: if you have other build types than `debug` and `release`, you need to add a specific dependency for those too (`xxxCompile`).
 
+## How many methods does LeakCanary add to my app?
+
+The short answer is **9**, or **0** if you use ProGuard. 
+
+<a href="http://www.methodscount.com/?lib=com.squareup.leakcanary%3Aleakcanary-android-no-op%3A1.3.1"><img src="https://img.shields.io/badge/Methods and size-9 | 4 KB-e91e63.svg"></img></a>
+
+LeakCanary should only be used in debug builds, and should be disabled in release builds. We provide a special empty dependency for your release builds: `leakcanary-android-no-op`.
+
+The full version of LeakCanary is much bigger and should never ship in your release builds.
+
+<a href="http://www.methodscount.com/?lib=com.squareup.leakcanary%3Aleakcanary-android%3A1.3.1"><img src="https://img.shields.io/badge/Methods and size-core: 454 | deps: 1958 | 115 KB-e91e63.svg"></img></a>
+
 ## Where can I learn more?
 
 * LeakCanary: Detect all memory leaks! [squ.re/leakcanary](http://squ.re/leakcanary).
