@@ -56,6 +56,10 @@ public abstract class BaseFragment extends Fragment {
 6. `HeapAnalyzer` computes the *shortest strong reference path to the GC Roots* to determine if there is a leak, and then builds the chain of references causing the leak.
 7. The result is passed back to `DisplayLeakService` in the app process, and the leak notification is shown.
 
+## How do I customize LeakCanary to my needs?
+
+See [Customizing LeakCanary](Customizing-LeakCanary).
+
 ## How do I copy the leak trace?
 
 You can see the leak trace in Logcat:
@@ -143,3 +147,12 @@ Status of the snapshot build: [![Build Status](https://travis-ci.org/square/leak
 ## How can I be notified of new releases?
 
 You can watch releases [on Bintray](https://bintray.com/pyricau/maven/com.squareup.leakcanary%3Aleakcanary-android/view?source=watch).
+
+## Why is it called LeakCanary?
+
+The name **LeakCanary** is a reference to the expression [canary in a coal mine](http://en.wiktionary.org/wiki/canary_in_a_coal_mine), because LeakCanary is a sentinel used to detect risks by providing advance warning of a danger. Props to [@edenman](https://github.com/edenman) for suggesting it!
+
+## Who made the logo?
+
+[@pyricau](https://github.com/pyricau) quickly made the [first version](https://github.com/square/leakcanary/blob/f0cc04dfbf3cca92a669f0d250034d410eb05816/assets/icon_512.png) of the logo. It was based on cliparts from [Android Asset Studio](http://romannurik.github.io/AndroidAssetStudio/icons-generic.html), mixed with the selection from a photo of a Canary. The exclamation mark means danger, the shield stands for protection, and the bird, well, is a canary. [@romainguy](https://github.com/romainguy) turned the ugly logo into [a nice vector asset](https://github.com/square/leakcanary/pull/36).
+
