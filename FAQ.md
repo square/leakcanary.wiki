@@ -7,6 +7,7 @@
 * [Can a leak be caused by the Android SDK?](#can-a-leak-be-caused-by-the-android-sdk)
 * [How can I dig beyond the leak trace?](#how-can-i-dig-beyond-the-leak-trace)
 * [How do I fix build errors?](#how-do-i-fix-build-errors)
+* [How many methods does LeakCanary add?](#how-many-methods-does-leakcanary-add)
 * [Where can I learn more?](#where-can-i-learn-more)
 * [How do I use the SNAPSHOT version?](#how-do-i-use-the-snapshot-version)
 * [How can I be notified of new releases?](#how-can-i-be-notified-of-new-releases)
