@@ -132,13 +132,13 @@ Sometimes the leak trace isn't enough and you need to dig into the heap dump wit
 
 The short answer is **9**, or **0** if you use ProGuard. 
 
-<a href="http://www.methodscount.com/?lib=com.squareup.leakcanary%3Aleakcanary-android-no-op%3A1.3.1"><img src="https://img.shields.io/badge/Methods and size-9 | 4 KB-e91e63.svg"></img></a>
+<a href="http://www.methodscount.com/?lib=com.squareup.leakcanary%3Aleakcanary-android-no-op%3A1.4-beta2"><img src="https://img.shields.io/badge/Methods and size-9 | 4 KB-e91e63.svg"></img></a>
 
 LeakCanary should only be used in debug builds, and should be disabled in release builds. We provide a special empty dependency for your release builds: `leakcanary-android-no-op`.
 
-The full version of LeakCanary is much bigger and should never ship in your release builds.
+The full version of LeakCanary is bigger and should never ship in your release builds.
 
-<a href="http://www.methodscount.com/?lib=com.squareup.leakcanary%3Aleakcanary-android%3A1.3.1"><img src="https://img.shields.io/badge/Methods and size-core: 454 | deps: 1958 | 115 KB-e91e63.svg"></img></a>
+<a href="http://www.methodscount.com/?lib=com.squareup.leakcanary%3Aleakcanary-android%3A1.4-beta2"><img src="https://img.shields.io/badge/Methods and size-core: 520 | deps: 2880 | 121 KB-e91e63.svg"></img></a>
 
 ## Where can I learn more?
 
