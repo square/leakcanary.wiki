@@ -13,6 +13,7 @@
 * [How can I be notified of new releases?](#how-can-i-be-notified-of-new-releases)
 * [Why is it called LeakCanary?](#why-is-it-called-leakcanary)
 * [Who made the logo?](#who-made-the-logo)
+* [Build error: Failed to resolve](#build-error-failed-to-resolve)
 
 ## Why should I use LeakCanary?
 
