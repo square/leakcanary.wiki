@@ -178,3 +178,58 @@ public class DebugExampleApplication extends ExampleApplication {
   }
 }
 ```
+
+# Toggling LeakCanary on and off at runtime
+
+Customize how the RefWatcher is created, and provide it with a HeapDumper that will sometimes do a no-op.
+
+ ```java
+// ExampleApplication is defined in "Customizing and using the no-op dependency"
+public class DebugExampleApplication extends ExampleApplication {
+
+  TogglableHeapDumper heapDumper;
+
+  @Override protected RefWatcher installLeakCanary() {
+    if (LeakCanary.isInAnalyzerProcess(this)) {
+      return RefWatcher.DISABLED;
+    } else {
+      ExcludedRefs excludedRefs = AndroidExcludedRefs.createAppDefaults().build();
+      LeakCanary.enableDisplayLeakActivity(this);
+      ServiceHeapDumpListener heapDumpListener = new ServiceHeapDumpListener(this, DisplayLeakService.class);
+      AndroidHeapDumper defaultDumper = new AndroidHeapDumper(context, leakDirectoryProvider);
+      defaultDumper.cleanup();
+      heapDumper = new TogglableHeapDumper(defaultDumper);
+      RefWatcher refWatcher = customWatcher(this, heapDumpListener, excludedRefs, heapDumper);
+      ActivityRefWatcher.installOnIcsPlus(application, refWatcher);
+      return refWatcher;
+    }
+  }
+
+  public static class TogglableHeapDumper implements HeapDumper {
+    private final HeapDumper defaultDumper;
+    private boolean enabled = true;
+
+    public TogglableHeapDumper(HeapDumper defaultDumper) {
+      this.defaultDumper = defaultDumper;
+    }
+
+    public void toggle() {
+      enabled = !enabled;
+    }
+
+    @Override public File dumpHeap() {
+      return enabled? defaultDumper.dumpHeap() : HeapDumper.NO_DUMP;
+    }
+
+  }
+  
+  public static RefWatcher customWatcher(Context context, HeapDump.Listener heapDumpListener, ExcludedRefs excludedRefs, HeapDumper heapDumper) {
+    LeakDirectoryProvider leakDirectoryProvider = new DefaultLeakDirectoryProvider(context);
+    DebuggerControl debuggerControl = new AndroidDebuggerControl();
+    Resources resources = context.getResources();
+    int watchDelayMillis = resources.getInteger(R.integer.leak_canary_watch_delay_millis);
+    AndroidWatchExecutor executor = new AndroidWatchExecutor(watchDelayMillis);
+    return new RefWatcher(executor, debuggerControl, GcTrigger.DEFAULT, heapDumper, heapDumpListener, excludedRefs);
+  }
+}
+```
