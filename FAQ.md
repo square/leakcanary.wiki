@@ -187,4 +187,4 @@ The name **LeakCanary** is a reference to the expression [canary in a coal mine]
 
 ## Build error: Failed to resolve
 
-This can happen if you add the LeakCanary dependency while Android Studio is in _Offline work_ mode. Open _ Preferences > Build, Execution, Deployment > Build Tools > Gradle_ and uncheck _Offline work_.
+This can happen if you add the LeakCanary dependency while Android Studio is in _Offline work_ mode. Open `Preferences > Build, Execution, Deployment > Build Tools > Gradle` and uncheck _Offline work_.
