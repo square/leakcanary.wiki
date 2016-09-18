@@ -183,3 +183,7 @@ The name **LeakCanary** is a reference to the expression [canary in a coal mine]
 ## Who made the logo?
 
 [@pyricau](https://github.com/pyricau) quickly made the [first version](https://github.com/square/leakcanary/blob/f0cc04dfbf3cca92a669f0d250034d410eb05816/assets/icon_512.png) of the logo. It was based on cliparts from [Android Asset Studio](http://romannurik.github.io/AndroidAssetStudio/icons-generic.html), mixed with the selection from a photo of a Canary. The exclamation mark means danger, the shield stands for protection, and the bird, well, is a canary. [@romainguy](https://github.com/romainguy) turned the ugly logo into [a nice vector asset](https://github.com/square/leakcanary/pull/36).
+
+## Build error: Failed to resolve
+
+This can happen if you add the LeakCanary dependency while Android Studio is in _Offline work_ mode. Open _ Preferences > Build, Execution, Deployment > Build Tools > Gradle_ and uncheck _Offline work_.
