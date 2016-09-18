@@ -105,7 +105,7 @@ Yes. There are a number of known memory leaks that have been fixed over time in 
 
 If you find a new one, please [create an issue](https://github.com/square/leakcanary/issues/new) and follow these steps:
 
-1. Provide the entire leak trace information (reference key, device, etc), and use backticks (```) for formatting.
+1. Provide the entire leak trace information (reference key, device, etc), and use backticks (`) for formatting.
 2. Read the AOSP source for that version of Android, and try to figure out why it happens. You can easily navigate through SDK versions [android/platform_frameworks_base](https://github.com/android/platform_frameworks_base).
 3. Check if it happens on the latest version of Android, and otherwise use blame to find when it was fixed.
 4. If it's still happening, build a simple repro case
