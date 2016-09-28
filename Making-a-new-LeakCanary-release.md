@@ -1,6 +1,11 @@
 This is a wiki page for LeakCanary contributors, to document our release process.
 
-* Create a release branch based of `master`: `git checkout master && git pull && git checkout -b release_1.5`
+* Create a release branch based of `master`
+```
+git checkout master
+git pull
+git checkout -b release_1.5
+```
 * Update `VERSION_NAME` in `build.gradle`:
 ```gradle
 VERSION_NAME = "1.5"
