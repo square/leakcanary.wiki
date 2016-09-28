@@ -18,7 +18,8 @@ VERSION_NAME = "1.5"
    testCompile 'com.squareup.leakcanary:leakcanary-android-no-op:1.5'
  }
 ```
-* Find all commits since the latest tag: https://github.com/square/leakcanary/compare/v1.4...master then update `CHANGELOG.md`
+* Update `CHANGELOG.md` after checking out all changes:
+  * https://github.com/square/leakcanary/compare/v1.4...master
 * Commit all local changes
 ```gradle
 git commit -am "Prepare 1.5 release"
