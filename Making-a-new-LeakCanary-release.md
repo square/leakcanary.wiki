@@ -30,7 +30,7 @@ git commit -am "Prepare 1.5 release"
 ```
 * Perform a clean build
 ```
-./gradlew clean build`
+./gradlew clean build
 ```
 * Create a tag and push it
 ```
