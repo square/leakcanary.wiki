@@ -6,10 +6,12 @@ git checkout master
 git pull
 git checkout -b release_1.5
 ```
+
 * Update `VERSION_NAME` in `build.gradle` (remove `-SNAPSHOT`)
 ```gradle
 VERSION_NAME = "1.5"
 ```
+
 * Update the `dependencies` sample block in `README.md`
 ```gradle
  dependencies {
@@ -18,32 +20,54 @@ VERSION_NAME = "1.5"
    testCompile 'com.squareup.leakcanary:leakcanary-android-no-op:1.5'
  }
 ```
+
 * Update `CHANGELOG.md` after checking out all changes:
   * https://github.com/square/leakcanary/compare/v1.4...master
 * Take one last look
 ```
 git diff
 ```
+
 * Commit all local changes
 ```
 git commit -am "Prepare 1.5 release"
 ```
+
 * Perform a clean build
 ```
 ./gradlew clean build
 ```
+
 * Create a tag and push it
 ```
 git tag v1.5
 git push origin v1.5
 ```
-* Upload the binary to Maven staging repo
+
+* Upload the artifacts to Sonatype OSS Nexus
+```
+./gradlew uploadArchives
+```
+
+* Release to Maven Central
+  * Login to Sonatype OSS Nexus: https://oss.sonatype.org/
+  * Click on **Staging Repositories**
+  * Scroll to the bottom, you should see an entry named `comsquareup-XXXX`
+  * Check the box next to the `comsquareup-XXXX` entry, click **Close** then **Confirm**
+  * Wait a bit, hit **Refresh**, until the *Status* for that column changes to *Closed*.
+  * Check the box next to the `comsquareup-XXXX` entry, click **Release** then **Confirm**
 * Merge the release branch to master
+```
+git checkout master
+git merge --no-ff release_1.5
+git push
+```
 * Update `VERSION_NAME` in `build.gradle` (increase version and add `-SNAPSHOT`)
 ```gradle
 VERSION_NAME = "1.6-SNAPSHOT"
 ```
-
+* Push your changes
 ```
 git commit -am "Prepare for next development iteration"
+git push
 ```
