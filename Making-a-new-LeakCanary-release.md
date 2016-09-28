@@ -20,8 +20,12 @@ VERSION_NAME = "1.5"
 ```
 * Update `CHANGELOG.md` after checking out all changes:
   * https://github.com/square/leakcanary/compare/v1.4...master
+* Take one last look
+```
+git diff
+```
 * Commit all local changes
-```gradle
+```
 git commit -am "Prepare 1.5 release"
 ```
 * Perform a clean build
