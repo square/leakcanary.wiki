@@ -71,3 +71,5 @@ VERSION_NAME = "1.6-SNAPSHOT"
 git commit -am "Prepare for next development iteration"
 git push
 ```
+* Update the snapshot version [in the FAQ](https://github.com/square/leakcanary/wiki/FAQ#how-do-i-use-the-snapshot-version
+).
