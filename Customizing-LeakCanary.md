@@ -38,7 +38,7 @@ In your debug sources:
 public class DebugExampleApplication extends ExampleApplication {
   @Override protected RefWatcher installLeakCanary() {
     // Build a customized RefWatcher
-    RefWatcher refWatcher = LeakCanary.refWatcher()
+    RefWatcher refWatcher = LeakCanary.refWatcher(this)
       .watchDelay(10, TimeUnit.SECONDS)
       .buildAndInstall();
     return refWatcher;
@@ -79,7 +79,7 @@ LeakCanary saves up to 7 heap dumps. To change that:
 ```java
 public class DebugExampleApplication extends ExampleApplication {
   protected RefWatcher installLeakCanary() {
-    RefWatcher refWatcher = LeakCanary.refWatcher()
+    RefWatcher refWatcher = LeakCanary.refWatcher(this)
       .maxStoredHeapDumps(42)
       .buildAndInstall();
     return refWatcher;
@@ -109,7 +109,7 @@ Build a custom `RefWatcher` in your debug Application class:
 ```java
 public class DebugExampleApplication extends ExampleApplication {
   @Override protected RefWatcher installLeakCanary() {
-    RefWatcher refWatcher = LeakCanary.refWatcher()
+    RefWatcher refWatcher = LeakCanary.refWatcher(this)
       .listenerServiceClass(LeakUploadService.class);
       .buildAndInstall();
     return refWatcher;
@@ -143,7 +143,7 @@ public class DebugExampleApplication extends ExampleApplication {
     ExcludedRefs excludedRefs = AndroidExcludedRefs.createAppDefaults()
         .instanceField("com.example.ExampleClass", "exampleField")
         .build();
-    RefWatcher refWatcher = LeakCanary.refWatcher()
+    RefWatcher refWatcher = LeakCanary.refWatcher(this)
       .excludedRefs(excludedRefs)
       .buildAndInstall();
     return refWatcher;
@@ -159,7 +159,7 @@ public class DebugExampleApplication extends ExampleApplication {
 public class DebugExampleApplication extends ExampleApplication {
   @Override protected RefWatcher installLeakCanary() {
     LeakCanary.enableDisplayLeakActivity(this);
-    RefWatcher refWatcher = LeakCanary.refWatcher()
+    RefWatcher refWatcher = LeakCanary.refWatcher(this)
       // Notice we call build() instead of buildAndInstall()
       .build();
     registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
@@ -191,7 +191,7 @@ public class DebugExampleApplication extends ExampleApplication {
     LeakDirectoryProvider leakDirectoryProvider = new DefaultLeakDirectoryProvider(context);
     AndroidHeapDumper defaultDumper = new AndroidHeapDumper(context, leakDirectoryProvider);
     heapDumper = new TogglableHeapDumper(defaultDumper);
-    RefWatcher refWatcher = LeakCanary.refWatcher()
+    RefWatcher refWatcher = LeakCanary.refWatcher(this)
       .heapDumper(heapDumper)
       .buildAndInstall();
       return refWatcher;
