@@ -148,6 +148,7 @@ The full version of LeakCanary is bigger and should never ship in your release b
 
 ## Where can I learn more?
 
+* [GOTO 2016 - LeakCanary, then what? Nuking Nasty Memory Leaks - Pierre-Yves Ricau](https://www.youtube.com/watch?v=7A7Uv9ZBE2U)
 * LeakCanary: Detect all memory leaks! [squ.re/leakcanary](http://squ.re/leakcanary).
 * Wrangling Dalvik series: [Memory management in Android](http://www.raizlabs.com/dev/2014/03/wrangling-dalvik-memory-management-in-android-part-1-of-2/).
 * Uploading leak traces to a [Slack or HipChat channel](https://gist.github.com/pyricau/06c2c486d24f5f85f7f0).
