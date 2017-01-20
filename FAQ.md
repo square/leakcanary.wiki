@@ -60,8 +60,8 @@ You could use the `RefWatcher` to watch for fragment leaks:
 ```java
 public abstract class BaseFragment extends Fragment {
 
-  @Override public void onDestroy() {
-    super.onDestroy();
+  @Override public void onCreateView() {
+    super.onCreateView();
     RefWatcher refWatcher = ExampleApplication.getRefWatcher(getActivity());
     refWatcher.watch(this);
   }
