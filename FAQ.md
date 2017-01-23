@@ -43,8 +43,8 @@ public class ExampleApplication extends Application {
 
   private RefWatcher refWatcher;
 
-  @Override public void onCreate() {
-    super.onCreate();
+  @Override public void onDestroy() {
+    super.onDestroy();
     if (LeakCanary.isInAnalyzerProcess(this)) {
       // This process is dedicated to LeakCanary for heap analysis.
       // You should not init your app in this process.
