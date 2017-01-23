@@ -43,8 +43,8 @@ public class ExampleApplication extends Application {
 
   private RefWatcher refWatcher;
 
-  @Override public void onDestroy() {
-    super.onDestroy();
+  @Override public void onCreate() {
+    super.onCreate();
     if (LeakCanary.isInAnalyzerProcess(this)) {
       // This process is dedicated to LeakCanary for heap analysis.
       // You should not init your app in this process.
@@ -60,8 +60,8 @@ You could use the `RefWatcher` to watch for fragment leaks:
 ```java
 public abstract class BaseFragment extends Fragment {
 
-  @Override public void onCreateView() {
-    super.onCreateView();
+  @Override public void onDestroyView() {
+    super.onDestroyView();
     RefWatcher refWatcher = ExampleApplication.getRefWatcher(getActivity());
     refWatcher.watch(this);
   }
