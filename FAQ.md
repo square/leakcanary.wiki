@@ -14,6 +14,7 @@
 * [Why is it called LeakCanary?](#why-is-it-called-leakcanary)
 * [Who made the logo?](#who-made-the-logo)
 * [Build error: Failed to resolve](#build-error-failed-to-resolve)
+* [Instant Run can trigger invalid leaks](#instant-run-can-trigger-invalid-leaks)
 
 ## Why should I use LeakCanary?
 
@@ -194,3 +195,7 @@ The name **LeakCanary** is a reference to the expression [canary in a coal mine]
 ## Build error: Failed to resolve
 
 This can happen if you add the LeakCanary dependency while Android Studio is in _Offline work_ mode. Open `Preferences > Build, Execution, Deployment > Build Tools > Gradle` and uncheck _Offline work_.
+
+## Instant Run can trigger invalid leaks
+
+Enabling Android Studio's Instant Run feature can cause LeakCanary to report invalid memory leaks.  See issue [#37967114](https://issuetracker.google.com/issues/37967114) on the Android Issue Tracker.
