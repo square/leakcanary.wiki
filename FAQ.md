@@ -15,7 +15,7 @@
 * [Who made the logo?](#who-made-the-logo)
 * [Build error: Failed to resolve](#build-error-failed-to-resolve)
 * [Instant Run can trigger invalid leaks](#instant-run-can-trigger-invalid-leaks)
-* [I know I have a leak. Why doesn't the notification show?](#why-doesnt-the-notification-show)
+* [I know I have a leak. Why doesn't the notification show?](#i-know-i-have-a-leak-why-doesnt-the-notification-show)
 
 ## Why should I use LeakCanary?
 
