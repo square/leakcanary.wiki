@@ -123,7 +123,7 @@ This is especially important for **new releases of Android**. You have the oppor
 
 ## How can I dig beyond the leak trace?
 
-Sometimes the leak trace isn't enough and you need to dig into the heap dump with [MAT](http://eclipse.org/mat/) or [YourKit](https://www.yourkit.com/). Here's how you can find the leaking instance in the head dump:
+Sometimes the leak trace isn't enough and you need to dig into the heap dump with [MAT](http://eclipse.org/mat/) or [YourKit](https://www.yourkit.com/). Here's how you can find the leaking instance in the heap dump:
 
 1. Look for all instances of `com.squareup.leakcanary.KeyedWeakReference`
 2. For each of these, look at the `key` field.
