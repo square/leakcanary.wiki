@@ -34,3 +34,13 @@ Requirements:
 - If the internal analysis fails with an OOM, we should show an extra notification to install the 3rd party app. If the device has the play store, we direct the user to the play store. If not, we direct the user to an APK stored on GitHub
 - if the dedicated app and the heap dump is in the app folder, then change its permissions to be world readable (? or can we easily give access to only one app?) and then send path to that file.
 - The dedicated app will perform the analysis, and then send the result back to the original app. Needs to be passed a pending intent?
+
+## No config out of the box
+
+We could use a ContentProvider to setup LeakCanary early and avoid having to do any conf in the app class: https://firebase.googleblog.com/2016/12/how-does-firebase-initialize-on-android.html
+
+We'd probably want to make it possible to replace the RefWatcher with an updated instance at any point, too.
+
+A nice side effect is that this runs only for the main process.
+
+
