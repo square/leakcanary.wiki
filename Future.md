@@ -11,6 +11,12 @@ Details: [#271](../issues/271)
 
 Details: [#384](../issues/384)
 
+## Low memory leak analysis
+
+LeakCanary can crash with OOM errors when analyzing heap dumps.
+
+Details: [#484](../issues/484)
+
 ## Alleviate OOMs by providing a manual solution
 
 Details: [#456](../issues/456)
