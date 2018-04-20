@@ -5,4 +5,4 @@ Heap dump: https://blogs.oracle.com/sundararajan/entry/programmatically_dumping_
 
 # Make leakcanary core a separate app on google play
 
-Details: #271
+Details: issues#271
