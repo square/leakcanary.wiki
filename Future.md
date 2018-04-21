@@ -50,3 +50,7 @@ In the [_Nuking Nasty Memory Leaks_](https://www.youtube.com/watch?v=7A7Uv9ZBE2U
 ## Running LeakCanary in CI
 
 We should contribute back what we do to run LeakCanary in CI.
+
+## Analyze OOMs in released apps
+
+Details: [#257](../issues/257)
