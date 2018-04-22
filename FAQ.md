@@ -23,7 +23,25 @@ Glad you ask! We wrote a [blog post](http://squ.re/leakcanary) to answer precise
 
 ## How do I use it?
 
-Use a `RefWatcher` to watch references that should be GCed:
+The simplest option is to call `LeakCanary.install(this);`, which installs an `ActivityRefWatcher` that automatically detects if an activity is leaking after `Activity.onDestroy()` has been called.
+
+```java
+public class ExampleApplication extends Application {
+
+  @Override public void onCreate() {
+    super.onCreate();
+    if (LeakCanary.isInAnalyzerProcess(this)) {
+      // This process is dedicated to LeakCanary for heap analysis.
+      // You should not init your app in this process.
+      return;
+    }
+    LeakCanary.install(this);
+    // Normal app init code...
+  }
+}
+```
+
+In your application, you may have other objects with a lifecycle, such as fragments, services, Dagger components, etc. Use a `RefWatcher` to watch references that should be garbage collected:
 
 ```java
 RefWatcher refWatcher = {...};
@@ -32,8 +50,7 @@ RefWatcher refWatcher = {...};
 refWatcher.watch(schrodingerCat);
 ```
 
-`LeakCanary.install()` returns a pre configured `RefWatcher`.
-It also installs an `ActivityRefWatcher` that automatically detects if an activity is leaking after `Activity.onDestroy()` has been called.
+`LeakCanary.install()` returns a pre configured `RefWatcher`, which we can expose: 
 
 ```java
 public class ExampleApplication extends Application {
