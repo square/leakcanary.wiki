@@ -148,6 +148,26 @@ Sometimes the leak trace isn't enough and you need to dig into the heap dump wit
 4. The `referent` field of that `KeyedWeakReference` is your leaking object.
 5. From then on, the matter is in your hands. A good start is to look at the shortest path to GC Roots (excluding weak references).
 
+## How do disable LeakCanary in tests?
+
+To disable LeakCanary in unit tests, add the following to your `build.gradle`:
+
+```groovy
+// Ensure the no-op dependency is always used in JVM tests.
+configurations.all { config ->
+  if (config.name.contains('UnitTest')) {
+    config.resolutionStrategy.eachDependency { details ->
+      if (details.requested.group == 'com.squareup.leakcanary' && details.requested.name == 'leakcanary-android') {
+        details.useTarget(group: details.requested.group, name: 'leakcanary-android-no-op', version: details.requested.version)
+      }
+    }
+  }
+}
+```
+
+If you want to also disable leak detection in instrumentation tests, add `|| config.name.contains('AndroidTest')` to the
+`if` check above.
+
 ## How do I fix build errors?
 
 * if `leakcanary-android` is not in the list of external libraries in Android Studio, but `leakcanary-analyzer` and `leakcanary-watcher` are there: try doing a `Clean Build`. If it's still a problem, try building from the command line.
