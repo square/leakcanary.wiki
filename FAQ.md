@@ -12,6 +12,7 @@
 * [Where can I learn more?](#where-can-i-learn-more)
 * [How do I use the SNAPSHOT version?](#how-do-i-use-the-snapshot-version)
 * [How can I be notified of new releases?](#how-can-i-be-notified-of-new-releases)
+* [Who's behind LeakCanary?](https://github.com/square/leakcanary/wiki/FAQ#whos-behind-leakcanary)
 * [Why is it called LeakCanary?](#why-is-it-called-leakcanary)
 * [Who made the logo?](#who-made-the-logo)
 * [Build error: Failed to resolve](#build-error-failed-to-resolve)
