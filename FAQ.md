@@ -223,6 +223,10 @@ Status of the snapshot build: [![Build Status](https://travis-ci.org/square/leak
 
 You can watch releases [on Bintray](https://bintray.com/pyricau/maven/com.squareup.leakcanary%3Aleakcanary-android/view?source=watch).
 
+## Who's behind LeakCanary?
+
+LeakCanary was created and open sourced by [@pyricau](https://github.com/pyricau), and is currently maintained by [@jrodbx](https://github.com/jrodbx), [@JakeWharton](https://github.com/JakeWharton) and [@pyricau](https://github.com/pyricau).
+
 ## Why is it called LeakCanary?
 
 The name **LeakCanary** is a reference to the expression [canary in a coal mine](http://en.wiktionary.org/wiki/canary_in_a_coal_mine), because LeakCanary is a sentinel used to detect risks by providing advance warning of a danger. Props to [@edenman](https://github.com/edenman) for suggesting it!
