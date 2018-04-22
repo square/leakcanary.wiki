@@ -6,6 +6,7 @@
 * [How do I fix a memory leak?](#how-do-i-fix-a-memory-leak)
 * [Can a leak be caused by the Android SDK?](#can-a-leak-be-caused-by-the-android-sdk)
 * [How can I dig beyond the leak trace?](#how-can-i-dig-beyond-the-leak-trace)
+* [How do disable LeakCanary in tests?](#how-do-disable-leakcanary-in-tests)
 * [How do I fix build errors?](#how-do-i-fix-build-errors)
 * [How many methods does LeakCanary add?](#how-many-methods-does-leakcanary-add)
 * [Where can I learn more?](#where-can-i-learn-more)
