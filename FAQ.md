@@ -199,8 +199,8 @@ This can happen if you add the LeakCanary dependency while Android Studio is in 
 
 ## Instant Run can trigger invalid leaks
 
-Enabling Android Studio's Instant Run feature can cause LeakCanary to report invalid memory leaks.  See issue [#37967114](https://issuetracker.google.com/issues/37967114) on the Android Issue Tracker.
+Enabling Android Studio's Instant Run feature can cause LeakCanary to report invalid memory leaks. See issue [#37967114](https://issuetracker.google.com/issues/37967114) on the Android Issue Tracker.
 
 ## I know I have a leak. Why doesn't the notification show?
 
-Are you attached to a debugger?  LeakCanary [ignores leak detection when debugging](https://github.com/square/leakcanary/blob/b05fb423a5e58e7e69c8cabb60569cf9cc77d106/leakcanary-watcher/src/main/java/com/squareup/leakcanary/RefWatcher.java#L107) to avoid false positives.
+Are you attached to a debugger? LeakCanary [ignores leak detection when debugging](https://github.com/square/leakcanary/blob/b05fb423a5e58e7e69c8cabb60569cf9cc77d106/leakcanary-watcher/src/main/java/com/squareup/leakcanary/RefWatcher.java#L107) to avoid false positives.
