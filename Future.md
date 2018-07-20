@@ -43,14 +43,6 @@ We'd probably want to make it possible to replace the RefWatcher with an updated
 
 A nice side effect is that this runs only for the main process.
 
-## Add visual indicator and ability to detect whether objects should be GC'd or not
-
-In the [_Nuking Nasty Memory Leaks_](https://www.youtube.com/watch?v=7A7Uv9ZBE2U) talk, a visual red/green representation is used for leak nodes which we know should have been GC'd or that we know stick around forever. For example, the Application class sticks around forever while views that are detached should probably be GC'd. With some mechanism to detect these common patterns, we should be able to visually indicate this in the leak trace (and in the text) to narrow down the scope of what needs looked at for each leak and offer a quick place to start in the parts that aren't red/green.
-
-## Running LeakCanary in CI
-
-We should contribute back what we do to run LeakCanary in CI.
-
 ## Analyze OOMs in released apps
 
 Details: [#257](../issues/257)
