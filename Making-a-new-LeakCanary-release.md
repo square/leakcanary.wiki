@@ -7,7 +7,7 @@ git pull
 git checkout -b release_1.5
 ```
 
-* Update `VERSION_NAME` in `build.gradle` (remove `-SNAPSHOT`)
+* Update `VERSION_NAME` in `gradle.properties` (remove `-SNAPSHOT`)
 ```gradle
 VERSION_NAME = "1.5"
 ```
