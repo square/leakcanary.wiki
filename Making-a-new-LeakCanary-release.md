@@ -62,7 +62,7 @@ git checkout master
 git merge --no-ff release_1.5
 git push
 ```
-* Update `VERSION_NAME` in `build.gradle` (increase version and add `-SNAPSHOT`)
+* Update `VERSION_NAME` in `gradle.properties` (increase version and add `-SNAPSHOT`)
 ```gradle
 VERSION_NAME = "1.6-SNAPSHOT"
 ```
