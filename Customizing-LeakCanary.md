@@ -111,12 +111,51 @@ public class LeakUploadService extends DisplayLeakService {
     if (!result.leakFound || result.excludedLeak) {
       return;
     }
+    if (result.leakFound) {
+      uploadLeakToServer(result, leakInfo);
+    }
+  }
+
+  private void uploadLeakToServer(AnalysisResult result, String leakInfo) {
     // TODO Upload result to server
   }
 }
 ```
 
-Build a custom `RefWatcher` in your debug Application class:
+You can translate leak traces to fake exceptions with `AnalysisResult.leakTraceAsFakeException()` and upload them to a crash reporting backend. Here's how you could do it with [Bugsnag](https://www.bugsnag.com/):
+
+```java
+public class LeakUploadService extends DisplayLeakService {
+
+  @Override protected void afterDefaultHandling(HeapDump heapDump, AnalysisResult result, String leakInfo) {
+    if (!result.leakFound || result.excludedLeak) {
+      return;
+    }
+    if (result.leakFound) {
+      uploadLeakToServer(result, leakInfo);
+    }
+  }
+
+  private void uploadLeakToServer(AnalysisResult result, String leakInfo) {
+    Client bugsnagClient = new Client(getApplication(), "YOUR_BUGSNAG_API_KEY", false);
+    bugsnagClient.setSendThreads(false);
+    bugsnagClient.beforeNotify(error -> {
+      // Bugsnag does smart grouping of exceptions, which we don't want for leak traces.
+      // So instead we rely on the SHA-1 of the stacktrace, which has a low risk of collision.
+      String stackTraceString = Logs.getStackTraceString(error.getException());
+      String uniqueHash = Strings.createSHA1Hash(stackTraceString);
+      error.setGroupingHash(uniqueHash);
+      return true;
+    });
+
+    MetaData metadata = new MetaData();
+    metadata.addToTab("LeakInfo", "LeakInfo", leakInfo);
+    bugsnagClient.notifyBlocking(result.leakTraceAsFakeException(), Severity.ERROR, metadata);
+  }
+}
+```
+
+Next, you need to specify the listener service class in LeakCanary:
 
 ```java
 public class DebugExampleApplication extends ExampleApplication {
