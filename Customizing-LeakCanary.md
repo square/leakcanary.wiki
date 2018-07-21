@@ -111,7 +111,7 @@ public class LeakUploadService extends DisplayLeakService {
     if (!result.leakFound || result.excludedLeak) {
       return;
     }
-    myServer.uploadLeakBlocking(heapDump.heapDumpFile, leakInfo);
+    // TODO Upload result to server
   }
 }
 ```
@@ -140,8 +140,6 @@ Don't forget to register the service in your debug `AndroidManifest.xml`:
   </application>
 </manifest>
 ```
-
-You can also upload the leak traces to Slack or HipChat, [here's an example](https://gist.github.com/pyricau/06c2c486d24f5f85f7f0).
 
 # Ignoring specific references
 
