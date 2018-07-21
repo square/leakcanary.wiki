@@ -29,13 +29,6 @@ In your shared sources:
 ```java
 public class ExampleApplication extends Application {
 
-  public static RefWatcher getRefWatcher(Context context) {
-    ExampleApplication application = (ExampleApplication) context.getApplicationContext();
-    return application.refWatcher;
-  }
-
-  private RefWatcher refWatcher;
-
   @Override public void onCreate() {
     super.onCreate();
     if (LeakCanary.isInAnalyzerProcess(this)) {
@@ -43,11 +36,11 @@ public class ExampleApplication extends Application {
       // You should not init your app in this process.
       return;
     }
-    refWatcher = installLeakCanary();
+    installLeakCanary();
   }
 
-  protected RefWatcher installLeakCanary() {
-    return RefWatcher.DISABLED;
+  protected void installLeakCanary() {
+    // no-op, LeakCanary is disabled in production.
   }
 }
 ```
@@ -56,15 +49,15 @@ In your debug sources:
 
 ```java
 public class DebugExampleApplication extends ExampleApplication {
-  @Override protected RefWatcher installLeakCanary() {
+  @Override protected void installLeakCanary() {
     // Build a customized RefWatcher
-    RefWatcher refWatcher = LeakCanary.refWatcher(this)
+    LeakCanary.refWatcher(this)
       .watchDelay(10, TimeUnit.SECONDS)
       .buildAndInstall();
-    return refWatcher;
   }
 }
 ```
+
 That way, your release code will contain no reference to LeakCanary other than the two empty classes that exist in the `leakcanary-android-no-op` dependency.
 
 # Icon and label
@@ -98,11 +91,10 @@ LeakCanary saves up to 7 heap dumps. To change that:
 
 ```java
 public class DebugExampleApplication extends ExampleApplication {
-  protected RefWatcher installLeakCanary() {
+  @Override protected void installLeakCanary() {
     RefWatcher refWatcher = LeakCanary.refWatcher(this)
       .maxStoredHeapDumps(42)
       .buildAndInstall();
-    return refWatcher;
   }
 }
 ```
@@ -128,11 +120,10 @@ Build a custom `RefWatcher` in your debug Application class:
 
 ```java
 public class DebugExampleApplication extends ExampleApplication {
-  @Override protected RefWatcher installLeakCanary() {
+  @Override protected void installLeakCanary() {
     RefWatcher refWatcher = LeakCanary.refWatcher(this)
       .listenerServiceClass(LeakUploadService.class);
       .buildAndInstall();
-    return refWatcher;
   }
 }
 ```
@@ -156,32 +147,30 @@ You can also upload the leak traces to Slack or HipChat, [here's an example](htt
 
 You can create your own version of `ExcludedRefs` to ignore specific references that you know are causing leaks but you still want to ignore:
 
-
 ```java
 public class DebugExampleApplication extends ExampleApplication {
-  @Override protected RefWatcher installLeakCanary() {
+  @Override protected void installLeakCanary() {
     ExcludedRefs excludedRefs = AndroidExcludedRefs.createAppDefaults()
         .instanceField("com.example.ExampleClass", "exampleField")
         .build();
     RefWatcher refWatcher = LeakCanary.refWatcher(this)
       .excludedRefs(excludedRefs)
       .buildAndInstall();
-    return refWatcher;
   }
 }
 ```
 
 # Not watching specific activity classes
 
-`ActivityRefWatcher` is installed by default and watches all activities. You can customize the installation steps to use something different instead:
+By default, LeakCanary watches all activities. You can customize the installation steps to do something different instead, for example ignoring leaks of a certain type of activity:
 
 ```java
 public class DebugExampleApplication extends ExampleApplication {
-  @Override protected RefWatcher installLeakCanary() {
+  @Override protected void installLeakCanary() {
     LeakCanary.enableDisplayLeakActivity(this);
     RefWatcher refWatcher = LeakCanary.refWatcher(this)
-      // Notice we call build() instead of buildAndInstall()
-      .build();
+      .watchActivities(false)
+      .buildAndInstall();
     registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
       public void onActivityDestroyed(Activity activity) {
         if (activity instanceof ThirdPartyActivity) {
@@ -191,7 +180,6 @@ public class DebugExampleApplication extends ExampleApplication {
       }
       // ...
     });
-    return refWatcher;
   }
 }
 ```
@@ -200,21 +188,18 @@ public class DebugExampleApplication extends ExampleApplication {
 
 Customize how the RefWatcher is created, and provide it with a HeapDumper that will sometimes do a no-op.
 
-
-
  ```java
 public class DebugExampleApplication extends ExampleApplication {
 
   TogglableHeapDumper heapDumper;
 
-  @Override protected RefWatcher installLeakCanary() {
+  @Override protected void installLeakCanary() {
     LeakDirectoryProvider leakDirectoryProvider = new DefaultLeakDirectoryProvider(context);
     AndroidHeapDumper defaultDumper = new AndroidHeapDumper(context, leakDirectoryProvider);
     heapDumper = new TogglableHeapDumper(defaultDumper);
     RefWatcher refWatcher = LeakCanary.refWatcher(this)
       .heapDumper(heapDumper)
       .buildAndInstall();
-      return refWatcher;
   }
 
   public static class TogglableHeapDumper implements HeapDumper {
