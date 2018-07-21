@@ -1,5 +1,4 @@
 * [Why should I use LeakCanary?](https://github.com/square/leakcanary/wiki/FAQ#why-should-i-use-leakcanary)
-* [How do I use it?](https://github.com/square/leakcanary/wiki/FAQ#how-do-i-use-it)
 * [How does it work?](https://github.com/square/leakcanary/wiki/FAQ#how-does-it-work)
 * [How do I customize LeakCanary to my needs?](https://github.com/square/leakcanary/wiki/FAQ#how-do-i-customize-leakcanary-to-my-needs)
 * [How do I copy the leak trace?](https://github.com/square/leakcanary/wiki/FAQ#how-do-i-copy-the-leak-trace)
@@ -20,73 +19,13 @@
 
 ## Why should I use LeakCanary?
 
-Glad you ask! We wrote a [blog post](http://squ.re/leakcanary) to answer precisely that question.
+A memory leak is a programming error that causes your application to keep a reference to an object that is no longer needed. As a result, the memory allocated for that object cannot be reclaimed, eventually leading to an OutOfMemoryError crash.
 
-## How do I use it?
+For instance, an Android activity instance is no longer needed after its `onDestroy()` method is called, and storing a reference to that activity in a static field would prevent it from being garbage collected.
+  
+LeakCanary identifies an object that is longer needed and finds the chain of <font color=\'#9976a8\'>references</font> that prevents it from being garbage collected.
 
-The simplest option is to call `LeakCanary.install(this);`, which installs an `ActivityRefWatcher` that automatically detects if an activity is leaking after `Activity.onDestroy()` has been called.
-
-```java
-public class ExampleApplication extends Application {
-
-  @Override public void onCreate() {
-    super.onCreate();
-    if (LeakCanary.isInAnalyzerProcess(this)) {
-      // This process is dedicated to LeakCanary for heap analysis.
-      // You should not init your app in this process.
-      return;
-    }
-    LeakCanary.install(this);
-    // Normal app init code...
-  }
-}
-```
-
-In your application, you may have other objects with a lifecycle, such as fragments, services, Dagger components, etc. Use a `RefWatcher` to watch references that should be garbage collected:
-
-```java
-RefWatcher refWatcher = {...};
-
-// We expect schrodingerCat to be gone soon (or not), let's watch it.
-refWatcher.watch(schrodingerCat);
-```
-
-`LeakCanary.install()` returns a pre configured `RefWatcher`, which we can expose: 
-
-```java
-public class ExampleApplication extends Application {
-
-  public static RefWatcher getRefWatcher(Context context) {
-    ExampleApplication application = (ExampleApplication) context.getApplicationContext();
-    return application.refWatcher;
-  }
-
-  private RefWatcher refWatcher;
-
-  @Override public void onCreate() {
-    super.onCreate();
-    if (LeakCanary.isInAnalyzerProcess(this)) {
-      // This process is dedicated to LeakCanary for heap analysis.
-      // You should not init your app in this process.
-      return;
-    }
-    refWatcher = LeakCanary.install(this);
-  }
-}
-```
-
-You could use the `RefWatcher` to watch for fragment leaks:
-
-```java
-public abstract class BaseFragment extends Fragment {
-
-  @Override public void onDestroy() {
-    super.onDestroy();
-    RefWatcher refWatcher = ExampleApplication.getRefWatcher(getActivity());
-    refWatcher.watch(this);
-  }
-}
-```
+When we first enabled LeakCanary in the Square Point Of Sale app, we were able to find and fix several leaks and reduced the OutOfMemoryError crash rates by **94%**.
 
 ## How does it work?
 
@@ -121,12 +60,6 @@ In com.example.leakcanary:1.0:1 com.example.leakcanary.MainActivity has leaked:
 You can also share the leak trace and the heap dump file from the **action bar menu**.
 
 ## How do I fix a memory leak?
-
-A memory leak is a programming error that causes your application to keep a reference to an object that is no longer needed. As a result, the memory allocated for that object cannot be reclaimed, eventually leading to an OutOfMemoryError crash.
-
-For instance, an Android activity instance is no longer needed after its `onDestroy()` method is called, and storing a reference to that activity in a static field would prevent it from being garbage collected.
-  
-LeakCanary identifies an object that is longer needed and finds the chain of <font color=\'#9976a8\'>references</font> that prevents it from being garbage collected.
 
 To fix a memory leak, you need to look at that chain and find which reference is causing the leak, i.e. which reference should have been cleared at the time of the leak. LeakCanary highlights with a red underline wave the <b><u><font color=\'#9976a8\'>references</font></u></b> that are the possible causes of the leak.
 
