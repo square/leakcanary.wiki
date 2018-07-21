@@ -1,14 +1,14 @@
 * [Why should I use LeakCanary?](https://github.com/square/leakcanary/wiki/FAQ#why-should-i-use-leakcanary)
 * [How does it work?](https://github.com/square/leakcanary/wiki/FAQ#how-does-it-work)
-* [How do I customize LeakCanary to my needs?](https://github.com/square/leakcanary/wiki/FAQ#how-do-i-customize-leakcanary-to-my-needs)
-* [How do I copy the leak trace?](https://github.com/square/leakcanary/wiki/FAQ#how-do-i-copy-the-leak-trace)
 * [How do I fix a memory leak?](https://github.com/square/leakcanary/wiki/FAQ#how-do-i-fix-a-memory-leak)
+* [How do I customize LeakCanary to my needs?](https://github.com/square/leakcanary/wiki/FAQ#how-do-i-customize-leakcanary-to-my-needs)
+* [Where can I learn more?](https://github.com/square/leakcanary/wiki/FAQ#where-can-i-learn-more)
+* [How do I copy the leak trace?](https://github.com/square/leakcanary/wiki/FAQ#how-do-i-copy-the-leak-trace)
 * [Can a leak be caused by the Android SDK?](https://github.com/square/leakcanary/wiki/FAQ#can-a-leak-be-caused-by-the-android-sdk)
 * [How can I dig beyond the leak trace?](https://github.com/square/leakcanary/wiki/FAQ#how-can-i-dig-beyond-the-leak-trace)
 * [How do disable I LeakCanary in tests?](https://github.com/square/leakcanary/wiki/FAQ#how-do-i-disable-leakcanary-in-tests)
 * [How do I fix build errors?](https://github.com/square/leakcanary/wiki/FAQ#how-do-i-fix-build-errors)
 * [How many methods does LeakCanary add?](https://github.com/square/leakcanary/wiki/FAQ#how-many-methods-does-leakcanary-add)
-* [Where can I learn more?](https://github.com/square/leakcanary/wiki/FAQ#where-can-i-learn-more)
 * [How do I use the SNAPSHOT version?](https://github.com/square/leakcanary/wiki/FAQ#how-do-i-use-the-snapshot-version)
 * [How can I be notified of new releases?](https://github.com/square/leakcanary/wiki/FAQ#how-can-i-be-notified-of-new-releases)
 * [Who's behind LeakCanary?](https://github.com/square/leakcanary/wiki/FAQ#whos-behind-leakcanary)
@@ -37,9 +37,26 @@ When we first enabled LeakCanary in the Square Point Of Sale app, we were able t
 6. `HeapAnalyzer` computes the *shortest strong reference path to the GC Roots* to determine if there is a leak, and then builds the chain of references causing the leak.
 7. The result is passed back to `DisplayLeakService` in the app process, and the leak notification is shown.
 
+## How do I fix a memory leak?
+
+To fix a memory leak, you need to look at that chain and find which reference is causing the leak, i.e. which reference should have been cleared at the time of the leak. LeakCanary highlights with a red underline wave the references that are the possible causes of the leak.
+
+If you cannot figure out an issue in your code, **please do not file an issue**. Instead, create a [Stack Overflow question](http://stackoverflow.com/questions/tagged/leakcanary) (using the *leakcanary* tag).
+
 ## How do I customize LeakCanary to my needs?
 
 See [Customizing LeakCanary](Customizing-LeakCanary).
+
+## Where can I learn more?
+
+* [Customizing LeakCanary](Customizing-LeakCanary).
+* A live leak investigation: [Memory Leak Hunt](https://www.youtube.com/watch?v=KwArTJHLq5g)
+* [GOTO 2016 - LeakCanary, then what? Nuking Nasty Memory Leaks - Pierre-Yves Ricau](https://www.youtube.com/watch?v=7A7Uv9ZBE2U)
+* LeakCanary: Detect all memory leaks! [squ.re/leakcanary](http://squ.re/leakcanary).
+* Wrangling Dalvik series: [Memory management in Android](http://www.raizlabs.com/dev/2014/03/wrangling-dalvik-memory-management-in-android-part-1-of-2/).
+* Uploading leak traces to a [Slack or HipChat channel](https://gist.github.com/pyricau/06c2c486d24f5f85f7f0).
+* Dump the heap on [OutOfMemoryError crashes](https://gist.github.com/pyricau/4726389fd64f3b7c6f32).
+* StackOverflow: [leakcanary tag](http://stackoverflow.com/questions/tagged/leakcanary).
 
 ## How do I copy the leak trace?
 
@@ -58,12 +75,6 @@ In com.example.leakcanary:1.0:1 com.example.leakcanary.MainActivity has leaked:
 ```
 
 You can also share the leak trace and the heap dump file from the **action bar menu**.
-
-## How do I fix a memory leak?
-
-To fix a memory leak, you need to look at that chain and find which reference is causing the leak, i.e. which reference should have been cleared at the time of the leak. LeakCanary highlights with a red underline wave the references that are the possible causes of the leak.
-
-If you cannot figure out an issue in your code, **please do not file an issue**. Instead, create a [Stack Overflow question](http://stackoverflow.com/questions/tagged/leakcanary) (using the *leakcanary* tag).
 
 ## Can a leak be caused by the Android SDK?
 
@@ -126,17 +137,6 @@ LeakCanary should only be used in debug builds, and should be disabled in releas
 The full version of LeakCanary is bigger and should never ship in your release builds.
 
 <a href="http://www.methodscount.com/?lib=com.squareup.leakcanary%3Aleakcanary-android%3A1.5"><img src="https://img.shields.io/badge/Methods and size-core: 520 | deps: 2880 | 121 KB-e91e63.svg"></img></a>
-
-## Where can I learn more?
-
-* [Customizing LeakCanary](Customizing-LeakCanary).
-* A live leak investigation: [Memory Leak Hunt](https://www.youtube.com/watch?v=KwArTJHLq5g)
-* [GOTO 2016 - LeakCanary, then what? Nuking Nasty Memory Leaks - Pierre-Yves Ricau](https://www.youtube.com/watch?v=7A7Uv9ZBE2U)
-* LeakCanary: Detect all memory leaks! [squ.re/leakcanary](http://squ.re/leakcanary).
-* Wrangling Dalvik series: [Memory management in Android](http://www.raizlabs.com/dev/2014/03/wrangling-dalvik-memory-management-in-android-part-1-of-2/).
-* Uploading leak traces to a [Slack or HipChat channel](https://gist.github.com/pyricau/06c2c486d24f5f85f7f0).
-* Dump the heap on [OutOfMemoryError crashes](https://gist.github.com/pyricau/4726389fd64f3b7c6f32).
-* StackOverflow: [leakcanary tag](http://stackoverflow.com/questions/tagged/leakcanary).
 
 ## How do I use the SNAPSHOT version?
 
