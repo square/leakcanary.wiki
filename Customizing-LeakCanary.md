@@ -1,3 +1,12 @@
+* [Watching objects with a lifecycle](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#watching-objects-with-a-lifecycle)
+* [Using the no-op dependency](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#using-the-no-op-dependency)
+* [Icon and label](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#icon-and-label)
+* [Stored leak traces](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#stored-leak-traces)
+* [Uploading to a server](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#uploading-to-a-server)
+* [Ignoring specific references](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#ignoring-specific-references)
+* [Not watching specific activity classes](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#not-watching-specific-activity-classes)
+* [Toggling LeakCanary on and off at runtime](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#toggling-leakcanary-on-and-off-at-runtime)
+
 # Watching objects with a lifecycle
 
 In your application, you may have other objects with a lifecycle, such as fragments, services, Dagger components, etc. Use a `RefWatcher` to watch instances that should be garbage collected:
@@ -58,7 +67,7 @@ public class DebugExampleApplication extends ExampleApplication {
 ```
 That way, your release code will contain no reference to LeakCanary other than the two empty classes that exist in the `leakcanary-android-no-op` dependency.
 
-### Icon and label
+# Icon and label
 
 `DisplayLeakActivity` comes with a default icon and label, which you can change by providing `R.drawable.leak_canary_icon` and `R.string.leak_canary_display_activity_label` in your app:
 
