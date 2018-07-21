@@ -15,7 +15,6 @@
 * [Who's behind LeakCanary?](https://github.com/square/leakcanary/wiki/FAQ#whos-behind-leakcanary)
 * [Why is it called LeakCanary?](https://github.com/square/leakcanary/wiki/FAQ#why-is-it-called-leakcanary)
 * [Who made the logo?](https://github.com/square/leakcanary/wiki/FAQ#who-made-the-logo)
-* [Build error: Failed to resolve](https://github.com/square/leakcanary/wiki/FAQ#build-error-failed-to-resolve)
 * [Instant Run can trigger invalid leaks](https://github.com/square/leakcanary/wiki/FAQ#instant-run-can-trigger-invalid-leaks)
 * [I know I have a leak. Why doesn't the notification show?](https://github.com/square/leakcanary/wiki/FAQ#i-know-i-have-a-leak-why-doesnt-the-notification-show)
 
@@ -123,7 +122,15 @@ You can also share the leak trace and the heap dump file from the **action bar m
 
 ## How do I fix a memory leak?
 
-Once you have the leak trace, figure out which reference in the path should not exist. Then figure out why that reference still exists. Often times it's a registered listener that should have been unregistered, a `close()` method that wasn't called, an anonymous class that holds a reference an outer class. If you cannot figure out an issue in your code, **please do not file an issue**. Instead, create a [Stack Overflow question](http://stackoverflow.com/questions/tagged/leakcanary) (using the *leakcanary* tag).
+A memory leak is a programming error that causes your application to keep a reference to an object that is no longer needed. As a result, the memory allocated for that object cannot be reclaimed, eventually leading to an OutOfMemoryError crash.
+
+For instance, an Android activity instance is no longer needed after its `onDestroy()` method is called, and storing a reference to that activity in a static field would prevent it from being garbage collected.
+  
+LeakCanary identifies an object that is longer needed and finds the chain of <font color=\'#9976a8\'>references</font> that prevents it from being garbage collected.
+
+To fix a memory leak, you need to look at that chain and find which reference is causing the leak, i.e. which reference should have been cleared at the time of the leak. LeakCanary highlights with a red underline wave the <b><u><font color=\'#9976a8\'>references</font></u></b> that are the possible causes of the leak.
+
+If you cannot figure out an issue in your code, **please do not file an issue**. Instead, create a [Stack Overflow question](http://stackoverflow.com/questions/tagged/leakcanary) (using the *leakcanary* tag).
 
 ## Can a leak be caused by the Android SDK?
 
@@ -189,6 +196,7 @@ The full version of LeakCanary is bigger and should never ship in your release b
 
 ## Where can I learn more?
 
+* [Customizing LeakCanary](Customizing-LeakCanary).
 * A live leak investigation: [Memory Leak Hunt](https://www.youtube.com/watch?v=KwArTJHLq5g)
 * [GOTO 2016 - LeakCanary, then what? Nuking Nasty Memory Leaks - Pierre-Yves Ricau](https://www.youtube.com/watch?v=7A7Uv9ZBE2U)
 * LeakCanary: Detect all memory leaks! [squ.re/leakcanary](http://squ.re/leakcanary).
@@ -236,10 +244,6 @@ The name **LeakCanary** is a reference to the expression [canary in a coal mine]
 ## Who made the logo?
 
 [@pyricau](https://github.com/pyricau) quickly made the [first version](https://github.com/square/leakcanary/blob/f0cc04dfbf3cca92a669f0d250034d410eb05816/assets/icon_512.png) of the logo. It was based on cliparts from [Android Asset Studio](http://romannurik.github.io/AndroidAssetStudio/icons-generic.html), mixed with the selection from a photo of a Canary. The exclamation mark means danger, the shield stands for protection, and the bird, well, is a canary. [@romainguy](https://github.com/romainguy) turned the ugly logo into [a nice vector asset](https://github.com/square/leakcanary/pull/36).
-
-## Build error: Failed to resolve
-
-This can happen if you add the LeakCanary dependency while Android Studio is in _Offline work_ mode. Open `Preferences > Build, Execution, Deployment > Build Tools > Gradle` and uncheck _Offline work_.
 
 ## Instant Run can trigger invalid leaks
 
