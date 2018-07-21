@@ -1,7 +1,7 @@
 * [Watching objects with a lifecycle](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#watching-objects-with-a-lifecycle)
 * [Using the no-op dependency](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#using-the-no-op-dependency)
 * [Icon and label](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#icon-and-label)
-* [Stored leak traces](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#stored-leak-traces)
+* [Stored heap dumps](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#stored-heap-dumps)
 * [Uploading to a server](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#uploading-to-a-server)
 * [Ignoring specific references](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#ignoring-specific-references)
 * [Not watching specific activity classes](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#not-watching-specific-activity-classes)
@@ -85,7 +85,7 @@ res/
 </resources>
 ```
 
-# Stored leak traces
+# Stored heap dumps
 
 LeakCanary saves up to 7 heap dumps. To change that:
 
