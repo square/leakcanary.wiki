@@ -193,7 +193,8 @@ public class DebugExampleApplication extends ExampleApplication {
   TogglableHeapDumper heapDumper;
 
   @Override protected void installLeakCanary() {
-    LeakDirectoryProvider leakDirectoryProvider = new DefaultLeakDirectoryProvider(context);
+    LeakDirectoryProvider leakDirectoryProvider =
+        LeakCanaryInternals.getLeakDirectoryProvider(context);
     AndroidHeapDumper defaultDumper = new AndroidHeapDumper(context, leakDirectoryProvider);
     heapDumper = new TogglableHeapDumper(defaultDumper);
     RefWatcher refWatcher = LeakCanary.refWatcher(this)
