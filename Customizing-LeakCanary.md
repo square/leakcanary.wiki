@@ -1,3 +1,14 @@
+# Watching objects with a lifecycle
+
+In your application, you may have other objects with a lifecycle, such as fragments, services, Dagger components, etc. Use a `RefWatcher` to watch instances that should be garbage collected:
+
+```java
+RefWatcher refWatcher = LeakCanary.installedRefWatcher();
+
+// We expect schrodingerCat to be gone soon (or not), let's watch it.
+refWatcher.watch(schrodingerCat);
+```
+
 # Using the no-op dependency
 
 The `leakcanary-android-no-op` dependency for release builds only contains the `LeakCanary` and `RefWatcher` class. If you start customizing LeakCanary, you need to make sure that the customization happens only in debug build, since it will likely reference classes that do not exist in the `leakcanary-android-no-op` dependency.
