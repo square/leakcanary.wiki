@@ -23,7 +23,7 @@ A memory leak is a programming error that causes your application to keep a refe
 
 For instance, an Android activity instance is no longer needed after its `onDestroy()` method is called, and storing a reference to that activity in a static field would prevent it from being garbage collected.
   
-LeakCanary identifies an object that is longer needed and finds the chain of <font color=\'#9976a8\'>references</font> that prevents it from being garbage collected.
+LeakCanary identifies an object that is longer needed and finds the chain of references that prevents it from being garbage collected.
 
 When we first enabled LeakCanary in the Square Point Of Sale app, we were able to find and fix several leaks and reduced the OutOfMemoryError crash rates by **94%**.
 
@@ -61,7 +61,7 @@ You can also share the leak trace and the heap dump file from the **action bar m
 
 ## How do I fix a memory leak?
 
-To fix a memory leak, you need to look at that chain and find which reference is causing the leak, i.e. which reference should have been cleared at the time of the leak. LeakCanary highlights with a red underline wave the <b><u><font color=\'#9976a8\'>references</font></u></b> that are the possible causes of the leak.
+To fix a memory leak, you need to look at that chain and find which reference is causing the leak, i.e. which reference should have been cleared at the time of the leak. LeakCanary highlights with a red underline wave the references that are the possible causes of the leak.
 
 If you cannot figure out an issue in your code, **please do not file an issue**. Instead, create a [Stack Overflow question](http://stackoverflow.com/questions/tagged/leakcanary) (using the *leakcanary* tag).
 
