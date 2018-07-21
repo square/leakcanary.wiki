@@ -167,7 +167,6 @@ By default, LeakCanary watches all activities. You can customize the installatio
 ```java
 public class DebugExampleApplication extends ExampleApplication {
   @Override protected void installLeakCanary() {
-    LeakCanary.enableDisplayLeakActivity(this);
     RefWatcher refWatcher = LeakCanary.refWatcher(this)
       .watchActivities(false)
       .buildAndInstall();
