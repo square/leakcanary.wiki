@@ -6,6 +6,7 @@
 * [Ignoring specific references](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#ignoring-specific-references)
 * [Not watching specific activity classes](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#not-watching-specific-activity-classes)
 * [Toggling LeakCanary on and off at runtime](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#toggling-leakcanary-on-and-off-at-runtime)
+* [Running LeakCanary in instrumentation tests](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#running-leakcanary-in-instrumentation-tests)
 
 # Watching objects with a lifecycle
 
