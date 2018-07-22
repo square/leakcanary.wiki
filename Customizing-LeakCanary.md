@@ -257,3 +257,45 @@ public class DebugExampleApplication extends ExampleApplication {
   }
 }
 ```
+
+# Running LeakCanary in instrumentation tests
+
+LeakCanary can detect leaks in instrumentation tests thanks to [InstrumentationLeakDetector](https://github.com/square/leakcanary/blob/master/leakcanary-android-instrumentation/src/main/java/com/squareup/leakcanary/InstrumentationLeakDetector.java).
+
+Add the `leakcanary-android-instrumentation` dependency to your instrumentation tests:
+
+```
+  androidTestImplementation 'com.squareup.leakcanary:leakcanary-android-instrumentation:1.6'
+```
+
+Install the RefWatcher dedicated to instrumentation tests in your test application:
+
+```java
+public class InstrumentationTestExampleApplication extends DebugExampleApplication {
+  @Override protected void installLeakCanary() {
+    InstrumentationLeakDetector.instrumentationRefWatcher(this)
+      .buildAndInstall();
+  }
+}
+```
+
+Add the dedicated run listener to `defaultConfig` in your `build.gradle`:
+
+```
+android {
+  defaultConfig {
+    // ...
+
+    testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+    testInstrumentationRunnerArgument "listener", "com.squareup.leakcanary.FailTestOnLeakRunListener"
+  }
+}
+```
+
+Run the instrumentation tests:
+
+```
+./gradlew leakcanary-sample:connectedCheck
+```
+
+You can extend `FailTestOnLeakRunListener` to customize the behavior.
