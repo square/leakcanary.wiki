@@ -266,7 +266,7 @@ LeakCanary can detect leaks in instrumentation tests thanks to [InstrumentationL
 Add the `leakcanary-android-instrumentation` dependency to your instrumentation tests:
 
 ```
-androidTestImplementation 'com.squareup.leakcanary:leakcanary-android-instrumentation:${leakCanaryVersion}'
+androidTestImplementation "com.squareup.leakcanary:leakcanary-android-instrumentation:${leakCanaryVersion}"
 ```
 
 Install the RefWatcher dedicated to instrumentation tests in your test application:
