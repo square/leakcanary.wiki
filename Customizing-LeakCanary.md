@@ -63,20 +63,22 @@ That way, your release code will contain no reference to LeakCanary other than t
 
 # Icon and label
 
-`DisplayLeakActivity` comes with a default icon and label, which you can change by providing `R.drawable.leak_canary_icon` and `R.string.leak_canary_display_activity_label` in your app:
+`DisplayLeakActivity` comes with a default icon and label, which you can change by providing `R.mipmap.leak_canary_icon` and `R.string.leak_canary_display_activity_label` in your app:
 
 ```
 res/
-  drawable-hdpi/
+  mipmap-hdpi/
     leak_canary_icon.png
-  drawable-mdpi/
+  mipmap-mdpi/
     leak_canary_icon.png
-  drawable-xhdpi/
+  mipmap-xhdpi/
     leak_canary_icon.png
-  drawable-xxhdpi/
+  mipmap-xxhdpi/
     leak_canary_icon.png
-  drawable-xxxhdpi/
+  mipmap-xxxhdpi/
     leak_canary_icon.png
+   mipmap-anydpi-v26/
+     leak_canary_icon.xml
 ```
 
 ```xml
