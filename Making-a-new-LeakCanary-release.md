@@ -15,10 +15,10 @@ VERSION_NAME = "1.5"
 * Update the `dependencies` sample block in `README.md`
 ```gradle
 dependencies {
-  debugImplementation 'com.squareup.leakcanary:leakcanary-android:1.6.3'
-  releaseImplementation 'com.squareup.leakcanary:leakcanary-android-no-op:1.6.3'
+  debugImplementation 'com.squareup.leakcanary:leakcanary-android:1.5'
+  releaseImplementation 'com.squareup.leakcanary:leakcanary-android-no-op:1.5'
   // Optional, if you use support library fragments:
-  debugImplementation 'com.squareup.leakcanary:leakcanary-support-fragment:1.6.3'
+  debugImplementation 'com.squareup.leakcanary:leakcanary-support-fragment:1.5'
 }
 ```
 
