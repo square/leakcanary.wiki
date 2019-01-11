@@ -83,7 +83,7 @@ git push
 See [CHANGELOG](https://github.com/square/leakcanary/blob/master/CHANGELOG.md#version-162-2018-10-16)
 ```
 
-* Go to [Milestones][https://github.com/square/leakcanary/milestones], rename the current release to the version just released, and create a new *Next Release* milestone.
+* Go to [Milestones](https://github.com/square/leakcanary/milestones), rename the current release to the version just released, and create a new *Next Release* milestone.
 * Update the snapshot version [in the FAQ](https://github.com/square/leakcanary/wiki/FAQ#how-do-i-use-the-snapshot-version
 ).
 * Tell your friends, update all of your apps, and tweet the new release. As a nice extra touch, mention external contributions.
