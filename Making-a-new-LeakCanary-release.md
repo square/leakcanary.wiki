@@ -77,6 +77,13 @@ Wait for the release to be available [on Maven Central](https://repo1.maven.org/
 ```
 git push
 ```
+* Go to the [Draft a new release](https://github.com/square/leakcanary/releases/new) page, enter the release name (v1.5) as tag and title, and have the description point to the changelog. You can find the direct anchor URL from the [CHANGELOG page](https://github.com/square/leakcanary/blob/master/CHANGELOG.md).
+
+```
+See [CHANGELOG](https://github.com/square/leakcanary/blob/master/CHANGELOG.md#version-162-2018-10-16)
+```
+
+* Go to [Milestones][https://github.com/square/leakcanary/milestones], rename the current release to the version just released, and create a new *Next Release* milestone.
 * Update the snapshot version [in the FAQ](https://github.com/square/leakcanary/wiki/FAQ#how-do-i-use-the-snapshot-version
 ).
 * Tell your friends, update all of your apps, and tweet the new release. As a nice extra touch, mention external contributions.
