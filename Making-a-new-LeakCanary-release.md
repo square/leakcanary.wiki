@@ -61,16 +61,22 @@ git push origin v1.5
 ```
 git checkout master
 git merge --no-ff release_1.5
-git push
 ```
 * Update `VERSION_NAME` in `gradle.properties` (increase version and add `-SNAPSHOT`)
 ```gradle
 VERSION_NAME = "1.6-SNAPSHOT"
 ```
-* Push your changes
+* Commit your changes
 ```
 git commit -am "Prepare for next development iteration"
+```
+
+Wait for the release to be available [on Maven Central](https://repo1.maven.org/maven2/com/squareup/leakcanary/leakcanary-android/).
+
+* Push your changes
+```
 git push
 ```
 * Update the snapshot version [in the FAQ](https://github.com/square/leakcanary/wiki/FAQ#how-do-i-use-the-snapshot-version
 ).
+* Tell your friends, update all of your apps, and tweet the new release. As a nice extra touch, mention external contributions.
