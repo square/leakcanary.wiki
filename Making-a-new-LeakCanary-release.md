@@ -45,7 +45,17 @@ git tag v1.5
 git push origin v1.5
 ```
 
+* Make sure you have valid credentials to upload the artifacts
+
+`~/.gradle/gradle.properties`
+```
+SONATYPE_NEXUS_USERNAME=
+SONATYPE_NEXUS_PASSWORD=
+```
+
+
 * Upload the artifacts to Sonatype OSS Nexus
+
 ```
 ./gradlew uploadArchives
 ```
