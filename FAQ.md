@@ -178,7 +178,7 @@ The name **LeakCanary** is a reference to the expression [canary in a coal mine]
 
 * [@pyricau](https://github.com/pyricau) quickly made the [first version](https://github.com/square/leakcanary/blob/f0cc04dfbf3cca92a669f0d250034d410eb05816/assets/icon_512.png) of the logo. It was based on cliparts from [Android Asset Studio](http://romannurik.github.io/AndroidAssetStudio/icons-generic.html), mixed with the selection from a photo of a Canary. The exclamation mark means danger, the shield stands for protection, and the bird, well, is a canary.
 * [@romainguy](https://github.com/romainguy) turned the ugly logo into [a nice vector asset](https://github.com/square/leakcanary/pull/36).
-* [@flickator](https://github.com/flickator) designed [a new logo](https://github.com/square/leakcanary/pull/1269) For LeakCanary 2.0
+* [@flickator](https://github.com/flickator) designed [a much nicer logo](https://github.com/square/leakcanary/pull/1269) For LeakCanary 2.0!
 
 ## Instant Run can trigger invalid leaks
 
