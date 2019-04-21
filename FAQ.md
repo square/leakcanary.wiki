@@ -168,7 +168,7 @@ You can watch releases [on Bintray](https://bintray.com/pyricau/maven/com.square
 
 ## Who's behind LeakCanary?
 
-LeakCanary was created and open sourced by [@pyricau](https://github.com/pyricau), with contributions from the community.
+LeakCanary was created and open sourced by [@pyricau](https://github.com/pyricau), with [many contributions](https://github.com/square/leakcanary/graphs/contributors) from the community.
 
 ## Why is it called LeakCanary?
 
