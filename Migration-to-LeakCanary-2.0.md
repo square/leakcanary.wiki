@@ -1,6 +1,6 @@
 ## Dependencies
 
-The previous dependencies were:
+### Previously
 
 ```
 dependencies {
@@ -11,7 +11,7 @@ dependencies {
 }
 ```
 
-Replace all this with:
+### Now
 
 ```
 dependencies {
@@ -19,14 +19,14 @@ dependencies {
 }
 ```
 
-Worth noting:
+### Worth noting
 
 * The `leakcanary-android-no-op` artifact is gone. If you have compile errors, see below.
 * Detection of AndroidX fragments if now automatic if you have the AndroidX fragments dependency.
 
-## Setup code
+## Default setup code
 
-The previous default setup was:
+### Previously
 
 ```
 public class ExampleApplication extends Application {
@@ -44,4 +44,37 @@ public class ExampleApplication extends Application {
 }
 ```
 
-There is no more code for default setup. LeakCanary auto installs itself and LeakCanary analysis now runs in the main process so there is no need to call `LeakCanary.isInAnalyzerProcess()`.
+### Now
+
+There is no more code for default setup.
+
+### Worth noting
+
+* LeakCanary auto installs itself
+* LeakCanary analysis now runs in the main process so there is no need to call `LeakCanary.isInAnalyzerProcess()`.
+
+## Retrieve the RefWatcher
+
+### Previously
+
+```
+val refWatcher = LeakCanary.installedRefWatcher()
+```
+
+### Now
+
+```
+val refWatcher = LeakSentry.refWatcher
+```
+
+## Compile errors because RefWatcher is used in release code
+
+## Public API packages
+
+### Previously
+
+All public APIs were in `com.squareup.leakcanary.*`
+
+### Now
+
+All public APIs are in `leakcanary.*`
