@@ -22,7 +22,7 @@ dependencies {
 ### Worth noting
 
 * The `leakcanary-android-no-op` artifact is gone. If you have compile errors, see below.
-* Detection of AndroidX fragments if now automatic if you have the AndroidX fragments dependency.
+* Detection of AndroidX fragments is now automatic if you have the AndroidX fragments dependency.
 
 ## Default setup code
 
