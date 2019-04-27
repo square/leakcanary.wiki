@@ -1,6 +1,6 @@
 ## Dependencies
 
-### Previously
+### Before
 
 ```gradle
 dependencies {
@@ -26,7 +26,7 @@ dependencies {
 
 ## Default setup code
 
-### Previously
+### Before
 
 ```java
 public class ExampleApplication extends Application {
@@ -55,7 +55,7 @@ There is no more code for default setup.
 
 ## Retrieve the RefWatcher
 
-### Previously
+### Before
 
 ```kotlin
 val refWatcher = LeakCanary.installedRefWatcher()
@@ -71,7 +71,7 @@ val refWatcher = LeakSentry.refWatcher
 
 If you were using `RefWatcher` in non debug code, you now get a compile error because the no-op artifact is gone. `RefWatcher` now lives in the `leaksentry` artifact, which is suitable for production. You have two options:
 
-### Option 1. Add `leaksentry` to release builds.
+### Option 1: Add `leaksentry` to release builds.
 
 ```gradle
 dependencies {
@@ -88,7 +88,7 @@ dependencies {
 val retainedInstanceCount = LeakSentry.refWatcher.retainedKeys.size
 ```
 
-### Option 2. Make your own `RefWatcher` interface
+### Option 2: Make your own `RefWatcher` interface
 
 ```kotlin
 // In shared code
@@ -113,7 +113,7 @@ Use MaybeRefWatcher.None in release code and RealRefWatcher in debug code.
 
 ## Public API packages
 
-### Previously
+### Before
 
 All public APIs were in `com.squareup.leakcanary.*`
 
