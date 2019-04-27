@@ -75,7 +75,7 @@ If you were using `RefWatcher` in non debug code, you now get a compile error be
 
 ```gradle
 dependencies {
-  implementation 'com.squareup.leakcanary:leakcanary-sentry:2.0-alpha-1'
+  implementation 'com.squareup.leakcanary:leaksentry:2.0-alpha-1'
 }
 ```
 
