@@ -147,6 +147,59 @@ disableLeakCanaryButton.setOnClickListener {
 }
 ```
 
+## Running LeakCanary in instrumentation tests
+
+### Before
+
+In your `build.gradle` file:
+
+```
+dependencies {
+  androidTestImplementation "com.squareup.leakcanary:leakcanary-android-instrumentation:${leakCanaryVersion}"
+}
+
+android {
+  defaultConfig {
+    // ...
+
+    testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+    testInstrumentationRunnerArgument "listener", "com.squareup.leakcanary.FailTestOnLeakRunListener"
+  }
+}
+```
+
+In your test `Application` class:
+
+```java
+public class InstrumentationTestExampleApplication extends DebugExampleApplication {
+  @Override protected void installLeakCanary() {
+    InstrumentationLeakDetector.instrumentationRefWatcher(this)
+      .buildAndInstall();
+  }
+}
+```
+
+### Now
+
+In your `build.gradle` file:
+
+```
+dependencies {
+  androidTestImplementation "com.squareup.leakcanary:leakcanary-android-instrumentation:${leakCanaryVersion}"
+}
+
+android {
+  defaultConfig {
+    // ...
+
+    testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+    testInstrumentationRunnerArgument "listener", "leakcanary.FailTestOnLeakRunListener"
+  }
+}
+```
+
+No code is necessary.
+
 ## Public API packages
 
 ### Before
