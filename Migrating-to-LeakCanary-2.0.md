@@ -117,6 +117,7 @@ Use MaybeRefWatcher.None in release code and RealRefWatcher in debug code.
 
 ```java
 public class DebugExampleApplication extends ExampleApplication {
+
   @Override protected void installLeakCanary() {
     RefWatcher refWatcher = LeakCanary.refWatcher(this)
       .watchActivities(false)
