@@ -111,6 +111,41 @@ class RealRefWatcher : MaybeRefWatcher {
 
 Use MaybeRefWatcher.None in release code and RealRefWatcher in debug code.
 
+## Configuring LeakCanary
+
+### Before
+
+```java
+public class DebugExampleApplication extends ExampleApplication {
+  @Override protected void installLeakCanary() {
+    RefWatcher refWatcher = LeakCanary.refWatcher(this)
+      .watchActivities(false)
+      .buildAndInstall();
+  }
+}
+```
+
+### Now
+
+LeakSentry is in charge of detecting memory leaks. Its configuration can be updated at any time by replacing `LeakSentry.config`:
+```kotlin
+class DebugExampleApplication : ExampleApplication() {
+
+  override fun onCreate() {
+    super.onCreate()
+    LeakSentry.config = LeakSentry.config.copy(watchFragmentViews = false)
+  }
+}
+```
+
+LeakCanary is in charge of taking heap dumps and analyzing them. Its configuration can be updated at any time by replacing `LeakCanary.config`:
+
+```kotlin
+disableLeakCanaryButton.setOnClickListener {
+  LeakCanary.config = LeakCanary.config.copy(dumpHeap = false)
+}
+```
+
 ## Public API packages
 
 ### Before
