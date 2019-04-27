@@ -2,7 +2,7 @@
 
 ### Previously
 
-```
+```gradle
 dependencies {
   debugImplementation 'com.squareup.leakcanary:leakcanary-android:1.6.3'
   releaseImplementation 'com.squareup.leakcanary:leakcanary-android-no-op:1.6.3'
@@ -13,7 +13,7 @@ dependencies {
 
 ### Now
 
-```
+```gradle
 dependencies {
   debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.0-alpha-1'
 }
@@ -28,7 +28,7 @@ dependencies {
 
 ### Previously
 
-```
+```java
 public class ExampleApplication extends Application {
 
   @Override public void onCreate() {
@@ -57,13 +57,13 @@ There is no more code for default setup.
 
 ### Previously
 
-```
+```kotlin
 val refWatcher = LeakCanary.installedRefWatcher()
 ```
 
 ### Now
 
-```
+```kotlin
 val refWatcher = LeakSentry.refWatcher
 ```
 
@@ -73,7 +73,7 @@ If you were using `RefWatcher` in non debug code, you now get a compile error be
 
 ### Option 1. Add `leaksentry` to release builds.
 
-```
+```gradle
 dependencies {
   implementation 'com.squareup.leakcanary:leakcanary-sentry:2.0-alpha-1'
 }
@@ -84,13 +84,13 @@ dependencies {
 * It's very little code and should have a no impact on your release app.
 * You can use it to count how many instances are retained, for instance to add metadata to OutOfMemoryError crashes:
 
-```
+```kotlin
 val retainedInstanceCount = LeakSentry.refWatcher.retainedKeys.size
 ```
 
 ### Option 2. Make your own `RefWatcher` interface
 
-```
+```kotlin
 // In shared code
 interface MaybeRefWatcher {
   fun watch(watchedReference: Any)
