@@ -22,6 +22,8 @@ dependencies {
 ### Worth noting
 
 * The `leakcanary-android-no-op` artifact is gone. If you have compile errors, see below.
+  * **Question**: if there's no no-op anymore, how do I ensure none of this runs during release builds?
+  * **Answer**: as long as you add `leakcanary-android` as `debugImplementation`, there won't be any code referencing LeakCanary in your release builds.
 * Detection of AndroidX fragments is now automatic if you have the AndroidX fragments dependency.
 
 ## Default setup code
