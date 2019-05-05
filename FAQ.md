@@ -1,3 +1,5 @@
+## THIS PAGE IS DEPRECATED SINCE LEAKCARY 2, PLEASE READ THE FAQ [IN THE README](https://github.com/square/leakcanary#faq)
+
 * [Why should I use LeakCanary?](https://github.com/square/leakcanary/wiki/FAQ#why-should-i-use-leakcanary)
 * [How does it work?](https://github.com/square/leakcanary/wiki/FAQ#how-does-it-work)
 * [How do I fix a memory leak?](https://github.com/square/leakcanary/wiki/FAQ#how-do-i-fix-a-memory-leak)
