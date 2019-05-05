@@ -1,4 +1,4 @@
-## THIS PAGE IS DEPRECATED SINCE LEAKCARY 2, PLEASE READ THE FAQ [IN THE README](https://github.com/square/leakcanary#faq)
+## THIS PAGE IS DEPRECATED, THE NEW FAQ IS [HERE](https://github.com/square/leakcanary#faq)
 
 * [Why should I use LeakCanary?](https://github.com/square/leakcanary/wiki/FAQ#why-should-i-use-leakcanary)
 * [How does it work?](https://github.com/square/leakcanary/wiki/FAQ#how-does-it-work)
