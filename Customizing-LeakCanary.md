@@ -1,3 +1,5 @@
+## THIS PAGE IS DEPRECATED, SEE RECIPES [HERE](https://github.com/square/leakcanary#Recipes)
+
 * [Watching objects with a lifecycle](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#watching-objects-with-a-lifecycle)
 * [Using the no-op dependency](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#using-the-no-op-dependency)
 * [Icon and label](https://github.com/square/leakcanary/wiki/Customizing-LeakCanary#icon-and-label)
