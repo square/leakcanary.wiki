@@ -1,6 +1,6 @@
 ### Using LeakCanary
 
-* [Migrating to LeakCanary 2.0](Migrating-to-LeakCanary-2.0)
+* [Migrating to 2.0](Migrating-to-LeakCanary-2.0)
 
 ### For maintainers
 
