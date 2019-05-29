@@ -15,7 +15,7 @@ dependencies {
 
 ```gradle
 dependencies {
-  debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.0-alpha-1'
+  debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.0-alpha-2'
 }
 ```
 
@@ -78,7 +78,7 @@ If you were using `RefWatcher` in non debug code, you now get a compile error be
 
 ```gradle
 dependencies {
-  implementation 'com.squareup.leakcanary:leaksentry:2.0-alpha-1'
+  implementation 'com.squareup.leakcanary:leaksentry:2.0-alpha-2'
 }
 ```
 
