@@ -73,12 +73,12 @@ git merge --no-ff release_1.5
 ```
 * Update `VERSION_NAME` in `gradle.properties` (increase version and add `-SNAPSHOT`)
 ```gradle
-VERSION_NAME = "1.6-SNAPSHOT"
+VERSION_NAME = "2.0-alpha-4-SNAPSHOT"
 ```
 * Update the snapshot version in `docs/faq.md`:
 ```gradle
  dependencies {
-   debugCompile 'com.squareup.leakcanary:leakcanary-android:2.0-alpha-4-SNAPSHOT'
+   debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.0-alpha-4-SNAPSHOT'
  }
 ```
 * Commit your changes
