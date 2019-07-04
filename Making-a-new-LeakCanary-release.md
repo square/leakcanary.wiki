@@ -85,10 +85,10 @@ Wait for the release to be available [on Maven Central](https://repo1.maven.org/
 ```
 git push
 ```
-* Go to the [Draft a new release](https://github.com/square/leakcanary/releases/new) page, enter the release name (v1.5) as tag and title, and have the description point to the changelog. You can find the direct anchor URL from the [CHANGELOG page](https://github.com/square/leakcanary/blob/master/CHANGELOG.md).
+* Go to the [Draft a new release](https://github.com/square/leakcanary/releases/new) page, enter the release name (v1.5) as tag and title, and have the description point to the changelog. You can find the direct anchor URL from the [Change Log](https://square.github.io/leakcanary/changelog) page on the doc site.
 
 ```
-See [CHANGELOG](https://github.com/square/leakcanary/blob/master/CHANGELOG.md#version-162-2018-10-16)
+See [Change Log](https://square.github.io/leakcanary/changelog#version-20-alpha-2-2019-05-21)
 ```
 
 * Go to [Milestones](https://github.com/square/leakcanary/milestones), rename the current release to the version just released, and create a new *Next Release* milestone.
