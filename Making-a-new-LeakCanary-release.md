@@ -92,6 +92,6 @@ See [CHANGELOG](https://github.com/square/leakcanary/blob/master/CHANGELOG.md#ve
 ```
 
 * Go to [Milestones](https://github.com/square/leakcanary/milestones), rename the current release to the version just released, and create a new *Next Release* milestone.
-* Update the snapshot version [in the FAQ](https://github.com/square/leakcanary/wiki/FAQ#how-do-i-use-the-snapshot-version
-).
+* Update the snapshot version [in the FAQ](https://github.com/square/leakcanary/blob/master/docs/faq.md#how-do-i-use-the-snapshot-version).
+* Redeploy the docs: `mkdocs serve` to check locally, `mkdocs gh-deploy` to deploy.
 * Tell your friends, update all of your apps, and tweet the new release. As a nice extra touch, mention external contributions.
