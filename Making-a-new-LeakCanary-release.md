@@ -85,13 +85,12 @@ Wait for the release to be available [on Maven Central](https://repo1.maven.org/
 ```
 git push
 ```
+* Go to [Milestones](https://github.com/square/leakcanary/milestones), rename the current release to the version just released, and create a new *Next Release* milestone.
+* Update the snapshot version [in the FAQ](https://github.com/square/leakcanary/blob/master/docs/faq.md#how-do-i-use-the-snapshot-version).
+* Redeploy the docs: `mkdocs serve` to check locally, `mkdocs gh-deploy` to deploy.
+* Tell your friends, update all of your apps, and tweet the new release. As a nice extra touch, mention external contributions.
 * Go to the [Draft a new release](https://github.com/square/leakcanary/releases/new) page, enter the release name (v1.5) as tag and title, and have the description point to the changelog. You can find the direct anchor URL from the [Change Log](https://square.github.io/leakcanary/changelog) page on the doc site.
 
 ```
 See [Change Log](https://square.github.io/leakcanary/changelog#version-20-alpha-2-2019-05-21)
 ```
-
-* Go to [Milestones](https://github.com/square/leakcanary/milestones), rename the current release to the version just released, and create a new *Next Release* milestone.
-* Update the snapshot version [in the FAQ](https://github.com/square/leakcanary/blob/master/docs/faq.md#how-do-i-use-the-snapshot-version).
-* Redeploy the docs: `mkdocs serve` to check locally, `mkdocs gh-deploy` to deploy.
-* Tell your friends, update all of your apps, and tweet the new release. As a nice extra touch, mention external contributions.
