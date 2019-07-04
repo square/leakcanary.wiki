@@ -12,17 +12,15 @@ git checkout -b release_1.5
 VERSION_NAME = "1.5"
 ```
 
-* Update the `dependencies` sample block in `README.md`
+* Update the `dependencies` sample block in `docs/getting_started.md`
 ```gradle
 dependencies {
-  debugImplementation 'com.squareup.leakcanary:leakcanary-android:1.5'
-  releaseImplementation 'com.squareup.leakcanary:leakcanary-android-no-op:1.5'
-  // Optional, if you use support library fragments:
-  debugImplementation 'com.squareup.leakcanary:leakcanary-support-fragment:1.5'
+  // debugImplementation because LeakCanary should only run in debug builds.
+  debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.0-alpha-3'
 }
 ```
 
-* Update `CHANGELOG.md` after checking out all changes:
+* Update `docs/changelog.md` after checking out all changes:
   * https://github.com/square/leakcanary/compare/v1.4...master
 * Take one last look
 ```
