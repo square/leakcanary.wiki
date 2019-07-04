@@ -68,6 +68,7 @@ SONATYPE_NEXUS_PASSWORD=
 * Merge the release branch to master
 ```
 git checkout master
+git pull
 git merge --no-ff release_1.5
 ```
 * Update `VERSION_NAME` in `gradle.properties` (increase version and add `-SNAPSHOT`)
