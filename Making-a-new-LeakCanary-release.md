@@ -20,6 +20,12 @@ dependencies {
 }
 ```
 
+* Generate the Dokka docs
+
+```
+./gradlew leakcanary-analyzer:dokka leakcanary-android-core:dokka leakcanary-android-instrumentation:dokka leakcanary-android-process:dokka leakcanary-haha:dokka leakcanary-leaksentry:dokka leakcanary-log:dokka leakcanary-watcher:dokka
+```
+
 * Update `docs/changelog.md` after checking out all changes:
   * https://github.com/square/leakcanary/compare/v1.4...master
 * Take one last look
