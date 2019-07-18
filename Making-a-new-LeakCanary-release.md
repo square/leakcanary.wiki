@@ -23,6 +23,7 @@ dependencies {
 * Generate the Dokka docs
 
 ```
+rm -rf docs/api
 ./gradlew leakcanary-analyzer:dokka leakcanary-android-core:dokka leakcanary-android-instrumentation:dokka leakcanary-android-process:dokka leakcanary-haha:dokka leakcanary-leaksentry:dokka leakcanary-log:dokka leakcanary-watcher:dokka
 ```
 
