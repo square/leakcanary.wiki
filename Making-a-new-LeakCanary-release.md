@@ -24,7 +24,7 @@ dependencies {
 
 ```
 rm -rf docs/api
-./gradlew leakcanary-analyzer:dokka leakcanary-android-core:dokka leakcanary-android-instrumentation:dokka leakcanary-android-process:dokka leakcanary-haha:dokka leakcanary-leaksentry:dokka leakcanary-log:dokka leakcanary-watcher:dokka
+./gradlew shark:dokka shark-android:dokka leakcanary-android-core:dokka leakcanary-android-instrumentation:dokka leakcanary-android-process:dokka shark-graph:dokka shark-hprof:dokka leakcanary-object-watcher-android:dokka shark-log:dokka leakcanary-object-watcher:dokka
 ```
 
 * Update `docs/changelog.md` after checking out all changes:
