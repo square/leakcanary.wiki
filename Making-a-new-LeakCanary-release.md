@@ -110,5 +110,5 @@ git push
 ```
 See [Change Log](https://square.github.io/leakcanary/changelog#version-20-alpha-2-2019-05-21)
 ```
-* Add the CLIP zip from `leakcanary-cli/build/distributions/` to the release. Update the documentation to point to it.
+* Add the CLI zip from `leakcanary-cli/build/distributions/` to the release. Update the documentation to point to it.
 * Tell your friends, update all of your apps, and tweet the new release. As a nice extra touch, mention external contributions.
