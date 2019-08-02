@@ -59,7 +59,7 @@ SONATYPE_NEXUS_PASSWORD=
 * Upload the artifacts to Sonatype OSS Nexus
 
 ```
-./gradlew uploadArchives
+./gradlew uploadArchives --no-daemon --no-parallel
 ```
 
 * Generate the CLI zip
