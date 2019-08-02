@@ -12,12 +12,10 @@ git checkout -b release_1.5
 VERSION_NAME = "1.5"
 ```
 
-* Update the `dependencies` sample block in `docs/getting_started.md`
+* Update the docs
+
 ```gradle
-dependencies {
-  // debugImplementation because LeakCanary should only run in debug builds.
-  debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.0-alpha-3'
-}
+grep -R "2.0-beta-3" ./docs
 ```
 
 * Generate the Dokka docs
